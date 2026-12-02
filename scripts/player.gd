@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var flash_tween: Tween
+
 const BULLET_SCENE = preload("res://scenes/player_bullet.tscn")
 const MARGIN = 15
 const SPEED = 220
@@ -54,9 +56,18 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	var tween
 	hp -= area.dmg
 	if hp > 0:
+		flash()
 		hp_changed.emit(hp)
 	else:
 		hp_changed.emit(0)
 		died.emit()
 		AutoloadAudioScript.play_sfx_sound($"Death".stream)
 		queue_free()
+
+func flash() -> void:
+	if flash_tween:
+		flash_tween.kill()
+	var mat = $Sprite2D.material as ShaderMaterial
+	flash_tween = create_tween()
+	flash_tween.tween_property(mat, "shader_parameter/flash_amount", 1.0, 0.05)
+	flash_tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 1.0)

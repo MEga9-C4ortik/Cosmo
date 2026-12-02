@@ -1,13 +1,13 @@
 shader_type canvas_item;
 
-uniform float amount : hint_range(0.0, 1.0) = 0.0;
+uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 
 void vertex() {
 	// Called for every vertex the material is visible on.
 }
 
 void fragment() {
-	COLOR.rgb = mix(COLOR.rgb, vec3(1.0), amount);
+	COLOR.rgb = mix(COLOR.rgb, vec3(1.0), flash_amount);
 }
 
 //void light() {

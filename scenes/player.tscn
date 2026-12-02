@@ -6,8 +6,9 @@
 [ext_resource type="AudioStream" uid="uid://cugpl0gqc5htu" path="res://assets/sounds/playerDeath.wav" id="3_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://67svf4mtqv0" path="res://assets/sounds/laserShoot.wav" id="4_dqkch"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qlg0r"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bhunq"]
 shader = ExtResource("2_qlg0r")
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 
@@ -21,7 +22,7 @@ motion_mode = 1
 script = ExtResource("1_3vyb7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=148233498]
-material = SubResource("ShaderMaterial_qlg0r")
+material = SubResource("ShaderMaterial_bhunq")
 texture = ExtResource("2_g2els")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=276654036]
