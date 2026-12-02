@@ -51,6 +51,7 @@ func handle_shooting(delta: float) -> void:
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if is_queued_for_deletion():
 		return
+	var tween
 	hp -= area.dmg
 	if hp > 0:
 		hp_changed.emit(hp)

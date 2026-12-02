@@ -6,9 +6,14 @@ const DEF_ENEMY_PER_WAVE:int = 5
 const WAVE_DURATION = 22.0
 const MIN_INTERVAL = 1.0
 
-const TEMPLATES = ["row", "row", "curve"]
-var screen_w:float = 0
+const TEMPLATES = ["rain", "row", "curve"]
+const ROW_SLOT_W = 30.0      # slot width
+const ROW_GAP_SLOTS = 2      # space between in row
+const ROW_INTERVAL = 3.0     # interval between rows in one wave
+const CURVE_SPACING = 40.0   # space between enemies in curve
+const CURVE_INTERVAL = 4.0   # between groups of enemies in one wave
 
+var screen_w:float = 0
 var wave_number:int = 0
 var wave_enemy_number:int = 0
 var curr_template:int = 0
@@ -43,10 +48,28 @@ func start_wave():
 	enemy_speed = 50 + 40.0 * wave_number / (wave_number + 8.0)
 	enemy_points = enemy_hp * 50
 
-	wave_enemy_number = DEF_ENEMY_PER_WAVE * wave_number
-	to_spawn = wave_enemy_number
+	var cycle = floori(float(wave_number - 1) / TEMPLATES.size())
+	var events: int
+	var per_event: int
+	var interval: float
 
-	$"SpawnTimer".wait_time = max(WAVE_DURATION / wave_enemy_number, MIN_INTERVAL)
+	match TEMPLATES[curr_template]:
+		"rain":
+			events = DEF_ENEMY_PER_WAVE * wave_number
+			per_event = 1
+			interval = max(WAVE_DURATION / events, MIN_INTERVAL)
+		"row":
+			events = mini(3 + cycle, 8)
+			per_event = row_slots() - ROW_GAP_SLOTS
+			interval = ROW_INTERVAL
+		"curve":
+			events = mini(2 + cycle, 6)
+			per_event = curve_count()
+			interval = CURVE_INTERVAL
+
+	to_spawn = events
+	wave_enemy_number = events * per_event
+	$SpawnTimer.wait_time = interval
 	$SpawnTimer.start()
 	#print("Wave: " + str(wave_number))
 	#print("Enemy num: " + str(wave_enemy_number))
@@ -88,25 +111,36 @@ func spawn_rain():
 	if is_running and to_spawn > 0:
 		create_enemy(Vector2(randf_range(ENEMY_MARGIN, screen_w - ENEMY_MARGIN), -20))
 
-func spawn_row():
-	var position = Vector2(ENEMY_MARGIN, -20)
-	
-	while is_running and to_spawn > 0:
-		if position.x < screen_w:
-			create_enemy(position)
-			#print("pos: " + str(position))
-			position = Vector2(position.x + ENEMY_MARGIN * 3.5, -20)
-		else: 
-			break
-		
+func row_slots() -> int:
+	return int((screen_w - ENEMY_MARGIN * 2) / ROW_SLOT_W)
 
-func spawn_curve():
-	var where = ENEMY_MARGIN
-	var position = 0
-	
-	if is_running and to_spawn > 0:
-		position = Vector2(where, -20)
-		create_enemy(position)
+
+func spawn_row() -> void:
+	var slots = row_slots()
+	var slot_w = (screen_w - ENEMY_MARGIN * 2) / slots
+	var gap_start = randi_range(0, slots - ROW_GAP_SLOTS)
+	for i in range(slots):
+		if i >= gap_start and i < gap_start + ROW_GAP_SLOTS:
+			continue
+		var x = ENEMY_MARGIN + slot_w * (i + 0.5)
+		create_enemy(Vector2(x, -20))
+
+func curve_radius() -> float:
+	return (screen_w - ENEMY_MARGIN * 2) / 2.0
+
+
+func curve_count() -> int:
+	return int(PI * curve_radius() / CURVE_SPACING) + 1
+
+
+func spawn_curve() -> void:
+	var n = curve_count()
+	var r = curve_radius()
+	for i in range(n):
+		var angle = PI * i / (n - 1)
+		var x = screen_w / 2.0 - r * cos(angle)
+		var y = -20.0 - r * sin(angle)
+		create_enemy(Vector2(x, y))
 
 func _on_wave_delay_timeout() -> void:
 	if is_running:

@@ -4,7 +4,7 @@
 
 ## Game design, code and art
 
-- Game design, code, pixel art: TODO: your name or nickname
+- Game design, code, pixel art: TODO: Mega
 
 ## Font
 
@@ -24,9 +24,9 @@
 
 ## Music
 
-- None yet. TODO: add track name, author, license and link when music is added.
+- None yet
 
 ## Engine and tools
 
 - Made with Godot Engine: https://godotengine.org (MIT License)
-- TODO: list the tools you used for art and sound (for example jsfxr, Aseprite, Audacity).
+- All sprites, textures and any other design items done in LibreSprite: https://libresprite.github.io/
