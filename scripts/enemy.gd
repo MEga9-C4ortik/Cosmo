@@ -1,7 +1,8 @@
 extends  Area2D
 
 var flash_tween: Tween
-const EXPLOSION = preload("res://scenes/explosion.tscn")
+const EXPLOSION_PARTICLE = preload("res://scenes/explosion.tscn")
+const DAMAGE_PARTICLE = preload("res://scenes/damage.tscn")
 
 
 const OFFSCREEN_MARGIN = 10
@@ -32,6 +33,12 @@ func _on_area_entered(area: Area2D) -> void:
 	area.queue_free()
 
 func on_hit() -> void:
+	var fx = DAMAGE_PARTICLE.instantiate()
+	get_parent().add_child(fx)
+	fx.global_position = global_position  
+	fx.emitting = true                    
+	fx.finished.connect(fx.queue_free)
+	
 	if flash_tween:
 		flash_tween.kill()                     
 	var mat = $Sprite2D.material as ShaderMaterial
@@ -40,7 +47,7 @@ func on_hit() -> void:
 	flash_tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, 0.12)
 
 func explode() -> void:
-	var fx = EXPLOSION.instantiate()
+	var fx = EXPLOSION_PARTICLE.instantiate()
 	get_parent().add_child(fx) 
 	fx.global_position = global_position  
 	fx.emitting = true                    

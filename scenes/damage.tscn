@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://q51u7k3wrjcj"]
+
+[sub_resource type="Gradient" id="Gradient_bhunq"]
+offsets = PackedFloat32Array(0, 0.79479766, 1)
+colors = PackedColorArray(0.85490197, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0.078431375)
+
+[node name="damage" type="CPUParticles2D" unique_id=332429143]
+emitting = false
+amount = 6
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+spread = 130.0
+gravity = Vector2(0, 45)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_bhunq")
