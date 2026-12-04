@@ -7,13 +7,13 @@ colors = PackedColorArray(1, 0.78431374, 0, 1, 1, 0.3647059, 0.019607844, 1, 0.9
 [node name="explosion" type="CPUParticles2D" unique_id=540240950]
 emitting = false
 amount = 16
-lifetime = 0.5
+lifetime = 0.8
 one_shot = true
 explosiveness = 0.8
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 30.0
-initial_velocity_max = 65.0
+initial_velocity_max = 110.0
 damping_min = 50.0
 damping_max = 50.0
 scale_amount_min = 3.0
