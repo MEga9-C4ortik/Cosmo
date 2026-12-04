@@ -84,7 +84,7 @@ func start_invulnerability() -> void:
 		blink_tween.kill()
 	blink_tween = create_tween()
 	blink_tween.set_loops(int(INVULN_TIME / (BLINK_STEP * 2)))        # 6 blinks
-	blink_tween.tween_property($Sprite2D, "modulate:a", 0.3, BLINK_STEP)   # half transparent
+	blink_tween.tween_property($Sprite2D, "modulate:a", 0.25, BLINK_STEP)   # half transparent
 	blink_tween.tween_property($Sprite2D, "modulate:a", 1.0, BLINK_STEP)   # return to normal
 	blink_tween.finished.connect(end_invulnerability)
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Cosmo"
-run/main_scene="uid://dgsp7u3tpkkck"
+run/main_scene="uid://dha83fd7uy8me"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
