@@ -45,6 +45,7 @@ func play_sfx_sound(sound: AudioStream):
 func play_music(stream: AudioStream) -> void:
 	if music_player.stream == stream and music_player.playing:
 		return                                 # already playing, ex: after restart
+	music_player.bus = "Music"
 	music_player.stream = stream
 	music_player.play()
 
