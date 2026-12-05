@@ -90,4 +90,5 @@ horizontal_alignment = 1
 
 [connection signal="pressed" from="Center/Box/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="value_changed" from="Center/Box/MusicSlider" to="." method="_on_music_slider_value_changed"]
-[connection signal="value_changed" from="Center/Box/SfxSlider" to="." method="_on_sfx_label_2_value_changed"]
+[connection signal="drag_ended" from="Center/Box/SfxSlider" to="." method="_on_sfx_slider_drag_ended"]
+[connection signal="value_changed" from="Center/Box/SfxSlider" to="." method="_on_sfx_slider_value_changed"]

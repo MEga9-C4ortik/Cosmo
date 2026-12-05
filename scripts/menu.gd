@@ -25,3 +25,6 @@ func _on_music_slider_value_changed(value: float) -> void:
 
 func _on_sfx_slider_value_changed(value: float) -> void:
 	AutoloadAudioScript.set_bus_volume("SFX", value)
+	
+func _on_sfx_slider_drag_ended(_value_changed: bool) -> void:
+	AutoloadAudioScript.play_sfx_sound(load("res://assets/sounds/laserShoot.wav"))
