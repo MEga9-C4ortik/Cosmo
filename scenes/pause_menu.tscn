@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://do7lcaogbv673"]
+
+[ext_resource type="Script" uid="uid://c34pdeh3s1ugp" path="res://scripts/pause_menu.gd" id="1_myx47"]
+[ext_resource type="FontFile" uid="uid://cocb3f2lbkjaf" path="res://assets/arts/BoldPixels.ttf" id="1_n87rw"]
+
+[sub_resource type="Theme" id="Theme_uahpa"]
+default_font = ExtResource("1_n87rw")
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=368740814]
+script = ExtResource("1_myx47")
+
+[node name="Root" type="Control" parent="." unique_id=376170711]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_uahpa")
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1897705286]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.47058824)
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=1428932658]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Root/Center" unique_id=1453828597]
+layout_mode = 2
+
+[node name="PauseLabel" type="Label" parent="Root/Center/Box" unique_id=1379707056]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/Center/Box" unique_id=1598232292]
+layout_mode = 2
+text = "RESUME"
+
+[node name="RestartButton" type="Button" parent="Root/Center/Box" unique_id=1792979250]
+layout_mode = 2
+text = "RESTART"
+
+[node name="MenuButton" type="Button" parent="Root/Center/Box" unique_id=1508484888]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="MusicLabel" type="Label" parent="Root/Center/Box" unique_id=826102158]
+layout_mode = 2
+text = "Music"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Root/Center/Box" unique_id=1445097397]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(180, -1)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+ticks_on_borders = true
+
+[node name="SfxLabel" type="Label" parent="Root/Center/Box" unique_id=1035920323]
+layout_mode = 2
+text = "Sound Effects"
+horizontal_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="Root/Center/Box" unique_id=1325745458]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(180, -1)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+ticks_on_borders = true

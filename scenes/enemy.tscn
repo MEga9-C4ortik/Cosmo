@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c8id1fcsguk37" path="res://scripts/enemy.gd" id="1_md0e3"]
 [ext_resource type="Shader" uid="uid://c3nw082tmgdes" path="res://shaders/enemy_hit.gdshader" id="2_5uy6h"]
 [ext_resource type="AudioStream" uid="uid://bjhpfv0av5v68" path="res://assets/sounds/enemyDeath.wav" id="3_4ra3w"]
+[ext_resource type="AudioStream" uid="uid://0qjyqpobck7c" path="res://assets/sounds/playerDeath(1).wav" id="5_c4w8v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qlg0r"]
 resource_local_to_scene = true
@@ -28,8 +29,11 @@ texture = ExtResource("1_7p1mj")
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bhunq")
 
-[node name="Death" type="AudioStreamPlayer" parent="." unique_id=1359310890]
+[node name="dmgrec" type="AudioStreamPlayer" parent="." unique_id=1359310890]
 stream = ExtResource("3_4ra3w")
 bus = &"SFX"
+
+[node name="Death" type="AudioStreamPlayer" parent="." unique_id=1932545567]
+stream = ExtResource("5_c4w8v")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

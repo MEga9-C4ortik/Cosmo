@@ -33,6 +33,8 @@ func _on_area_entered(area: Area2D) -> void:
 	area.queue_free()
 
 func on_hit() -> void:
+	AutoloadAudioScript.play_sfx_sound($"dmgrec".stream)
+	
 	var fx = DAMAGE_PARTICLE.instantiate()
 	get_parent().add_child(fx)
 	fx.global_position = global_position  

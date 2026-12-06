@@ -2,7 +2,7 @@ extends Control
 
 const GAME_SCENE = "res://scenes/game.tscn"
 const CFG_FILE_PATH = "user://config_file.cfg"
-const MUSIC = preload("res://assets/music/Gameboy.ogg")
+const MUSIC = preload("res://assets/music/Neon Metaphor.ogg")
 
 @onready var best_label: Label = $Center/Box/BestLabel
 @onready var start_button: Button = $Center/Box/StartButton
