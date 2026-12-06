@@ -5,7 +5,7 @@ const CFG_FILE_PATH = "user://config_file.cfg"
 var music_player: AudioStreamPlayer
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS     # музыка и звуки не замирают на паузе
+	process_mode = Node.PROCESS_MODE_ALWAYS     # music dont stop on pause
 	music_player = AudioStreamPlayer.new()
 	music_player.bus = "Music"
 	add_child(music_player)
@@ -45,7 +45,6 @@ func play_sfx_sound(sound: AudioStream):
 func play_music(stream: AudioStream) -> void:
 	if music_player.stream == stream and music_player.playing:
 		return                                 # already playing, ex: after restart
-	music_player.bus = "Music"
 	music_player.stream = stream
 	music_player.play()
 

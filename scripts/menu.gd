@@ -2,6 +2,7 @@ extends Control
 
 const GAME_SCENE = "res://scenes/game.tscn"
 const CFG_FILE_PATH = "user://config_file.cfg"
+const MUSIC = preload("res://assets/music/Gameboy.ogg")
 
 @onready var best_label: Label = $Center/Box/BestLabel
 @onready var start_button: Button = $Center/Box/StartButton
@@ -11,6 +12,7 @@ const CFG_FILE_PATH = "user://config_file.cfg"
 func _ready() -> void:
 	var config = ConfigFile.new()
 	config.load(CFG_FILE_PATH)
+	AutoloadAudioScript.play_music(MUSIC)
 	best_label.text = "BEST: " + str(config.get_value("Record", "record", 0))
 	music_slider.value = AutoloadAudioScript.get_bus_volume("Music")
 	sfx_slider.value = AutoloadAudioScript.get_bus_volume("SFX")
