@@ -315,7 +315,7 @@ script = ExtResource("3_p57ef")
 [node name="hpLabel" type="Label" parent="HUD" unique_id=34710951]
 offset_left = 9.0
 offset_top = 452.0
-offset_right = 49.0
+offset_right = 99.0
 offset_bottom = 480.0
 theme_override_fonts/font = ExtResource("5_iywne")
 theme_override_font_sizes/font_size = 32

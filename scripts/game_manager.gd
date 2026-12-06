@@ -47,7 +47,7 @@ func _on_player_died() -> void:
 	if is_new_record:
 		record = score
 		change_record(score)
-	game_over.emit(is_new_record, score, record)
+	game_over.emit(is_new_record, score, record, $WaveManager.wave_number)
 
 func _on_wave_manager_enemy_died(points: Variant) -> void:
 	if !is_game_over:
