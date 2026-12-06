@@ -71,6 +71,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		queue_free()
 
 func on_hit() -> void:
+	AutoloadAudioScript.play_sfx_sound($"dmgrec".stream)
 	if flash_tween:
 		flash_tween.kill()
 	var mat = $Sprite2D.material as ShaderMaterial

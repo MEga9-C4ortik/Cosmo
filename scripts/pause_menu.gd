@@ -33,6 +33,20 @@ func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
-func _on_to_menu_button_pressed() -> void:
+func _on_menu_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MENU_SCENE)
+
+
+func _on_music_slider_value_changed(value: float) -> void:
+	AutoloadAudioScript.set_bus_volume("Music", value)
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	AutoloadAudioScript.set_bus_volume("SFX", value)
+	
+func _on_sfx_slider_drag_ended(_value_changed: bool) -> void:
+	AutoloadAudioScript.play_sfx_sound(load("res://assets/sounds/laserShoot.wav"))
+
+
+func _on_game_manager_game_over(is_new_record: Variant, final_score: Variant, record_value: Variant) -> void:
+	set_process_unhandled_input(false)

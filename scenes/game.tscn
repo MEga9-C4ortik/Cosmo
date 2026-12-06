@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgsp7u3tpkkck"]
 
 [ext_resource type="Script" uid="uid://ca3pwj2h10axt" path="res://scripts/game_manager.gd" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://do7lcaogbv673" path="res://scenes/pause_menu.tscn" id="1_vtaks"]
 [ext_resource type="Script" uid="uid://buqmhb5ccxh2l" path="res://scripts/wave_manager.gd" id="2_gee14"]
 [ext_resource type="Texture2D" uid="uid://id0k3b3hpgc3" path="res://assets/arts/cosmo.png" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://c6yy3km3pxxe1" path="res://scenes/player.tscn" id="2_yqjtg"]
@@ -277,6 +278,8 @@ sources/1 = SubResource("TileSetAtlasSource_lbhrr")
 
 [node name="Game" type="Node2D" unique_id=12291192]
 
+[node name="PauseMenu" parent="." unique_id=368740814 instance=ExtResource("1_vtaks")]
+
 [node name="GameManager" type="Node" parent="." unique_id=1800780849]
 script = ExtResource("1_lbhrr")
 
@@ -357,6 +360,7 @@ layer_0/tile_data = PackedInt32Array(458761, 262145, 1, 458762, 327681, 1, 45876
 position = Vector2(146, 457)
 
 [connection signal="game_over" from="GameManager" to="HUD/GameOverLabel" method="_on_game_manager_game_over"]
+[connection signal="game_over" from="GameManager" to="PauseMenu" method="_on_game_manager_game_over"]
 [connection signal="score_changed" from="GameManager" to="HUD/ScoreLabel" method="_on_game_manager_score_changed"]
 [connection signal="timeout" from="GameManager/Timer" to="GameManager" method="_on_timer_timeout"]
 [connection signal="enemy_died" from="GameManager/WaveManager" to="GameManager" method="_on_wave_manager_enemy_died"]
