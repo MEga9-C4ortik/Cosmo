@@ -3,9 +3,13 @@ extends CanvasLayer
 const MENU_SCENE = "res://scenes/menu.tscn"
 
 @onready var resume_button: Button = $Root/Center/Box/ResumeButton
+@onready var music_slider: HSlider = $Root/Center/Box/MusicSlider
+@onready var sfx_slider: HSlider = $Root/Center/Box/SfxSlider
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	music_slider.value = AutoloadAudioScript.get_bus_volume("Music")
+	sfx_slider.value = AutoloadAudioScript.get_bus_volume("SFX")
 	hide()
 
 func _unhandled_input(event: InputEvent) -> void:
