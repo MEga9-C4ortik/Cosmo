@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://cocb3f2lbkjaf" path="res://assets/arts/BoldPixels.ttf" id="1_vjb58"]
 [ext_resource type="Script" uid="uid://6djcyto6ctuj" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="PackedScene" uid="uid://ufc2kqnia43l" path="res://scenes/background.tscn" id="3_con2f"]
 
 [sub_resource type="Theme" id="Theme_yqeox"]
 default_font = ExtResource("1_vjb58")
@@ -17,14 +18,7 @@ grow_vertical = 2
 theme = SubResource("Theme_yqeox")
 script = ExtResource("1_yqeox")
 
-[node name="Background" type="ColorRect" parent="." unique_id=269199613]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+[node name="Background2" parent="." unique_id=301568125 instance=ExtResource("3_con2f")]
 
 [node name="Center" type="CenterContainer" parent="." unique_id=253911236]
 layout_mode = 1
@@ -52,7 +46,7 @@ horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="Center/Box" unique_id=1124118205]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 32
 text = "Start"
 
 [node name="MusicLabel" type="Label" parent="Center/Box" unique_id=279108033]

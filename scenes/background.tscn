@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ufc2kqnia43l"]
+
+[ext_resource type="Texture2D" uid="uid://bti0r05hqeku5" path="res://assets/arts/stars_far.png" id="1_jougr"]
+[ext_resource type="Texture2D" uid="uid://caquyuyyafg27" path="res://assets/arts/stars_mid.png" id="2_cbsqf"]
+[ext_resource type="Texture2D" uid="uid://b48ac6k8pcwge" path="res://assets/arts/stars_near.png" id="3_wisxt"]
+
+[node name="Background" type="Node2D" unique_id=301568125]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1027844136]
+offset_right = 507.0
+offset_bottom = 600.0
+color = Color(0.021440297, 0.018542914, 0.041815124, 1)
+
+[node name="StarsNear" type="Parallax2D" parent="." unique_id=201246861]
+repeat_size = Vector2(0, 480)
+autoscroll = Vector2(0, 40)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="StarsNear" unique_id=192953803]
+texture = ExtResource("3_wisxt")
+centered = false
+
+[node name="StarsMid" type="Parallax2D" parent="." unique_id=976540112]
+repeat_size = Vector2(0, 480)
+autoscroll = Vector2(0, 25)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="StarsMid" unique_id=448581767]
+texture = ExtResource("2_cbsqf")
+centered = false
+
+[node name="StarsFar" type="Parallax2D" parent="." unique_id=1180425479]
+repeat_size = Vector2(0, 480)
+autoscroll = Vector2(0, 10)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="StarsFar" unique_id=848087517]
+texture = ExtResource("1_jougr")
+centered = false
