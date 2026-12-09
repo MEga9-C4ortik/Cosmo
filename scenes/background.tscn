@@ -7,8 +7,10 @@
 [node name="Background" type="Node2D" unique_id=301568125]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1027844136]
+offset_left = -111.0
+offset_top = -68.0
 offset_right = 507.0
-offset_bottom = 600.0
+offset_bottom = 829.0
 color = Color(0.021440297, 0.018542914, 0.041815124, 1)
 
 [node name="StarsNear" type="Parallax2D" parent="." unique_id=201246861]
@@ -17,6 +19,8 @@ autoscroll = Vector2(0, 40)
 repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="StarsNear" unique_id=192953803]
+position = Vector2(-40.999996, 0)
+scale = Vector2(1.2625, 1.115)
 texture = ExtResource("3_wisxt")
 centered = false
 
@@ -26,6 +30,8 @@ autoscroll = Vector2(0, 25)
 repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="StarsMid" unique_id=448581767]
+position = Vector2(-41, 0)
+scale = Vector2(1.2625, 1.1814815)
 texture = ExtResource("2_cbsqf")
 centered = false
 
@@ -35,5 +41,7 @@ autoscroll = Vector2(0, 10)
 repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="StarsFar" unique_id=848087517]
+position = Vector2(-41, 0)
+scale = Vector2(1.225, 1.39375)
 texture = ExtResource("1_jougr")
 centered = false

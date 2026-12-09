@@ -33,6 +33,8 @@ func _on_area_entered(area: Area2D) -> void:
 	area.queue_free()
 
 func on_hit() -> void:
+	get_tree().call_group("shake_camera", "shake", 1.0, 0.1)
+
 	AutoloadAudioScript.play_sfx_sound($"dmgrec".stream)
 	
 	var fx = DAMAGE_PARTICLE.instantiate()

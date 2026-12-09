@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://cocb3f2lbkjaf" path="res://assets/arts/BoldPixels.ttf" id="5_iywne"]
 [ext_resource type="Script" uid="uid://cbkepu0wtl4o0" path="res://scripts/game_over_label.gd" id="5_u5sy4"]
 [ext_resource type="Script" uid="uid://do6m7lq58t5p2" path="res://scripts/wave_label.gd" id="7_0tnpc"]
+[ext_resource type="Script" uid="uid://brrymfd32uu7w" path="res://scripts/camera.gd" id="11_kvpfn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
 bg_color = Color(0, 0, 0, 0.39215687)
@@ -93,6 +94,10 @@ script = ExtResource("7_0tnpc")
 
 [node name="player" parent="." unique_id=865925559 instance=ExtResource("2_yqjtg")]
 position = Vector2(146, 457)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1694038727 groups=["shake_camera"]]
+anchor_mode = 0
+script = ExtResource("11_kvpfn")
 
 [connection signal="game_over" from="GameManager" to="PauseMenu" method="_on_game_manager_game_over"]
 [connection signal="game_over" from="GameManager" to="HUD/GameOverLabel" method="_on_game_manager_game_over"]
