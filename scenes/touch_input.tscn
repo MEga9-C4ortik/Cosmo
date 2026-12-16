@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://pepdbub6enmv"]
+
+[ext_resource type="Script" uid="uid://dhays1wt8m3hy" path="res://scripts/touch_input.gd" id="1_wlm0o"]
+
+[node name="TouchInput" type="Node" unique_id=1311256724]
+process_mode = 3
+script = ExtResource("1_wlm0o")
