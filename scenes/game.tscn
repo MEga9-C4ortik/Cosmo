@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ufc2kqnia43l" path="res://scenes/background.tscn" id="1_kvpfn"]
 [ext_resource type="Script" uid="uid://ca3pwj2h10axt" path="res://scripts/game_manager.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://do7lcaogbv673" path="res://scenes/pause_menu.tscn" id="1_vtaks"]
+[ext_resource type="PackedScene" uid="uid://pepdbub6enmv" path="res://scenes/touch_input.tscn" id="2_dinhu"]
 [ext_resource type="Script" uid="uid://buqmhb5ccxh2l" path="res://scripts/wave_manager.gd" id="2_gee14"]
 [ext_resource type="PackedScene" uid="uid://c6yy3km3pxxe1" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://cqxa3li7t4nyt" path="res://scripts/score_label.gd" id="3_p57ef"]
@@ -18,6 +19,8 @@ bg_color = Color(0, 0, 0, 0.39215687)
 [node name="Game" type="Node2D" unique_id=12291192]
 
 [node name="Background" parent="." unique_id=301568125 instance=ExtResource("1_kvpfn")]
+
+[node name="TouchInput" parent="." unique_id=1311256724 instance=ExtResource("2_dinhu")]
 
 [node name="PauseMenu" parent="." unique_id=368740814 instance=ExtResource("1_vtaks")]
 visible = false
