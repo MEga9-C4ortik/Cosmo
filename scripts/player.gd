@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var flash_tween: Tween
 var blink_tween: Tween
+var touch
 
 const BULLET_SCENE = preload("res://scenes/player_bullet.tscn")
 const MARGIN = 15
@@ -21,6 +22,7 @@ signal died()
 signal hp_changed(value)
 
 func _ready() -> void:
+	touch = get_tree().get_first_node_in_group("touch_input")
 	if hp > 0:
 		hp_changed.emit(hp)
 
@@ -30,6 +32,8 @@ func _physics_process(delta: float) -> void:
 
 func handle_movement(delta: float) -> void:
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if touch and touch.is_touching():
+		direction = touch.get_direction(delta)
 	velocity = velocity.move_toward(direction * SPEED, ACCEL * delta)
 	move_and_slide()
 	
@@ -46,7 +50,7 @@ func handle_movement(delta: float) -> void:
 func handle_shooting(delta: float) -> void:
 	fire_timer -=  delta
 	
-	if Input.is_action_pressed("shoot") and fire_timer <= 0:
+	if (Input.is_action_pressed("shoot") or (touch and touch.is_touching())) and fire_timer <= 0:
 			var bullet = BULLET_SCENE.instantiate()
 			get_parent().add_child(bullet)
 			bullet.global_position = $Muzzle.global_position

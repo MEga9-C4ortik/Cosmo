@@ -1,16 +1,14 @@
 extends Node
 
-@export var debug := true              
-@export var reference_speed := 400.0  
-@export var dead_zone := 0.05         
-@export var max_step := 40.0          
-@export var smoothing := 0.35         
+@export var reference_speed := 150.0 
+@export var dead_zone := 0.05
+@export var smoothing := 0.35
 
 const NO_FINGER := -1
 
-var finger := NO_FINGER                
-var mailbox := Vector2.ZERO            
-var smoothed := Vector2.ZERO           
+var finger := NO_FINGER
+var mailbox := Vector2.ZERO
+var smoothed := Vector2.ZERO
 
 
 func _enter_tree() -> void:
@@ -23,22 +21,15 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		if debug:
-			print("TOUCH idx=", event.index, " pressed=", event.pressed,
-				" canceled=", event.canceled, " pos=", event.position)
 		if event.pressed and not event.canceled:
-			if get_tree().paused:
+			if get_tree().paused or finger != NO_FINGER:
 				return
-			if finger == NO_FINGER:
-				finger = event.index
-				mailbox = Vector2.ZERO
-				smoothed = Vector2.ZERO
+			finger = event.index
+			mailbox = Vector2.ZERO
+			smoothed = Vector2.ZERO
 		elif event.index == finger:
 			reset()
 	elif event is InputEventScreenDrag:
-		if debug:
-			print("DRAG idx=", event.index, " rel=", event.relative,
-				" screen_rel=", event.screen_relative)
 		if event.index == finger and not get_tree().paused:
 			mailbox += event.relative
 
@@ -55,10 +46,9 @@ func is_touching() -> bool:
 func get_direction(delta: float) -> Vector2:
 	var raw := Vector2.ZERO
 	if finger != NO_FINGER:
-		var step := mailbox.limit_length(max_step)
-		var strength := minf(step.length() / (reference_speed * maxf(delta, 0.0001)), 1.0)
+		var strength := minf(mailbox.length() / (reference_speed * maxf(delta, 0.0001)), 1.0)
 		if strength >= dead_zone:
-			raw = step.normalized() * strength
+			raw = mailbox.normalized() * strength
 	mailbox = Vector2.ZERO
 	smoothed = smoothed.lerp(raw, smoothing)
 	if smoothed.length() < 0.01:
