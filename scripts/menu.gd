@@ -12,13 +12,13 @@ const MUSIC = preload("res://assets/music/Gameboy.ogg")
 func _ready() -> void:
 	var config = ConfigFile.new()
 	config.load(CFG_FILE_PATH)
-	AutoloadAudioScript.play_music(MUSIC)
 	best_label.text = "BEST: " + str(config.get_value("Record", "record", 0))
 	music_slider.value = AutoloadAudioScript.get_bus_volume("Music")
 	sfx_slider.value = AutoloadAudioScript.get_bus_volume("SFX")
 	start_button.grab_focus()      # Enter and Space starts the game
 
 func _on_start_button_pressed() -> void:
+	AutoloadAudioScript.play_music(MUSIC)
 	AutoloadAudioScript.save_volume()
 	get_tree().change_scene_to_file(GAME_SCENE)
 

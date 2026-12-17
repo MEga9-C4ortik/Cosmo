@@ -6,8 +6,10 @@ var touch
 
 const BULLET_SCENE = preload("res://scenes/player_bullet.tscn")
 const MARGIN = 15
-const SPEED = 220
-const ACCEL = 600
+const SPEED = 220.0
+const ACCEL = 600.0
+const TOUCH_SPEED := 300.0
+const TOUCH_ACCEL := 1800.0
 const INVULN_TIME = 1.8     
 const BLINK_STEP = 0.18
 
@@ -32,9 +34,13 @@ func _physics_process(delta: float) -> void:
 
 func handle_movement(delta: float) -> void:
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var speed := SPEED
+	var accel := ACCEL
 	if touch and touch.is_touching():
 		direction = touch.get_direction(delta)
-	velocity = velocity.move_toward(direction * SPEED, ACCEL * delta)
+		speed = TOUCH_SPEED
+		accel = TOUCH_ACCEL
+	velocity = velocity.move_toward(direction * speed, accel * delta)
 	move_and_slide()
 	
 	var screen = get_viewport_rect().size

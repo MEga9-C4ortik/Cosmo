@@ -2,12 +2,22 @@
 
 [ext_resource type="Script" uid="uid://c34pdeh3s1ugp" path="res://scripts/pause_menu.gd" id="1_myx47"]
 [ext_resource type="FontFile" uid="uid://cocb3f2lbkjaf" path="res://assets/arts/BoldPixels.ttf" id="1_n87rw"]
+[ext_resource type="Texture2D" uid="uid://c5bbdwxn22upx" path="res://assets/arts/pause-icon.png" id="2_kukqi"]
 
 [sub_resource type="Theme" id="Theme_uahpa"]
 default_font = ExtResource("1_n87rw")
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=368740814]
 script = ExtResource("1_myx47")
+
+[node name="PauseButton" type="Button" parent="." unique_id=1113009686]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+icon = ExtResource("2_kukqi")
 
 [node name="Root" type="Control" parent="." unique_id=376170711]
 layout_mode = 3
