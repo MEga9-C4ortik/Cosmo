@@ -14,10 +14,8 @@ var smoothed := Vector2.ZERO
 func _enter_tree() -> void:
 	add_to_group("touch_input")
 
-
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:

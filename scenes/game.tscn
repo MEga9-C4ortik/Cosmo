@@ -73,14 +73,39 @@ visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 22.0
+offset_bottom = -127.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_iywne")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_p57ef")
+text = "GAME OVER!
+NEw REcord
+wave number
+"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("5_u5sy4")
+
+[node name="RestartButton" type="Button" parent="HUD" unique_id=2127160662]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = 46.0
+offset_right = 117.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_iywne")
+theme_override_font_sizes/font_size = 42
+disabled = true
+text = "Start Again"
 
 [node name="WaveLabel" type="Label" parent="HUD" unique_id=64841795]
 visible = false
@@ -110,5 +135,6 @@ script = ExtResource("11_kvpfn")
 [connection signal="wave_started" from="GameManager/WaveManager" to="HUD/WaveLabel" method="_on_wave_manager_wave_started"]
 [connection signal="timeout" from="GameManager/WaveManager/SpawnTimer" to="GameManager/WaveManager" method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="GameManager/WaveManager/WaveDelay" to="GameManager/WaveManager" method="_on_wave_delay_timeout"]
+[connection signal="pressed" from="HUD/RestartButton" to="GameManager" method="_on_restart_button_pressed"]
 [connection signal="died" from="player" to="GameManager" method="_on_player_died"]
 [connection signal="hp_changed" from="player" to="HUD/hpLabel" method="_on_player_hp_changed"]
