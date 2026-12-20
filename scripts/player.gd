@@ -8,8 +8,8 @@ const BULLET_SCENE = preload("res://scenes/player_bullet.tscn")
 const MARGIN = 15
 const SPEED = 220.0
 const ACCEL = 600.0
-const TOUCH_SPEED := 320.0
-const TOUCH_ACCEL := 1500.0
+const TOUCH_SPEED := 220.0
+const TOUCH_ACCEL := 1200.0
 const INVULN_TIME = 1.8     
 const BLINK_STEP = 0.18
 

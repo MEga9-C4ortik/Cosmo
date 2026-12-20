@@ -13,7 +13,7 @@ var score: int = 0
 var is_game_over:bool = false
 
 signal score_changed(score_value)
-signal game_over(is_new_record, final_score, record_value)
+signal game_over(is_new_record, final_score, record_value, wave_number)
 
 func _ready() -> void:
 	is_game_over = false
@@ -21,7 +21,6 @@ func _ready() -> void:
 	score_changed.emit(0)
 	
 	restart_button.hide()
-	restart_button.pressed.connect(_on_restart_button_pressed)
 
 func load_record() -> int:
 	var err = config.load(CFG_FILE_PATH)

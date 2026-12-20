@@ -62,6 +62,6 @@ func _on_sfx_slider_value_changed(value: float) -> void:
 func _on_sfx_slider_drag_ended(_value_changed: bool) -> void:
 	AutoloadAudioScript.play_sfx_sound(load("res://assets/sounds/laserShoot.wav"))
 
-func _on_game_manager_game_over(is_new_record: Variant, final_score: Variant, record_value: Variant) -> void:
+func _on_game_manager_game_over(_is_new_record, _final_score, _record_value, _wave_number) -> void:
 	set_process_unhandled_input(false)
 	pause_button.hide()
