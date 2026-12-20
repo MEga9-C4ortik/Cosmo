@@ -1,21 +1,20 @@
 extends Node
 
-@export var reference_speed := 150.0 
-@export var dead_zone := 0.05
-@export var smoothing := 0.35
+@export var sensitivity := 1.03
 
 const NO_FINGER := -1
 
 var finger := NO_FINGER
 var mailbox := Vector2.ZERO
-var smoothed := Vector2.ZERO
 
 
 func _enter_tree() -> void:
 	add_to_group("touch_input")
 
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
@@ -24,7 +23,6 @@ func _input(event: InputEvent) -> void:
 				return
 			finger = event.index
 			mailbox = Vector2.ZERO
-			smoothed = Vector2.ZERO
 		elif event.index == finger:
 			reset()
 	elif event is InputEventScreenDrag:
@@ -41,20 +39,12 @@ func is_touching() -> bool:
 	return finger != NO_FINGER
 
 
-func get_direction(delta: float) -> Vector2:
-	var raw := Vector2.ZERO
-	if finger != NO_FINGER:
-		var strength := minf(mailbox.length() / (reference_speed * maxf(delta, 0.0001)), 1.0)
-		if strength >= dead_zone:
-			raw = mailbox.normalized() * strength
+func take_delta() -> Vector2:
+	var d := mailbox * sensitivity
 	mailbox = Vector2.ZERO
-	smoothed = smoothed.lerp(raw, smoothing)
-	if smoothed.length() < 0.01:
-		smoothed = Vector2.ZERO
-	return smoothed
+	return d
 
 
 func reset() -> void:
 	finger = NO_FINGER
 	mailbox = Vector2.ZERO
-	smoothed = Vector2.ZERO
